@@ -102,14 +102,70 @@ k6 run stress-test.js
 
 Результаты запуска:
 ```
-http_req_duration
-  ✓ 'p(99.9)<300' p(99.9)=141.25ms
-  ✓ 'avg<100' avg=9.74ms
-  ✓ 'p(95)<200' p(95)=29.25ms
-  ✓ 'p(99)<250' p(99)=109.58ms
+diszexuf@diszexuf-laptop:~/GolandProjects/avito-pr-reviews$ k6 run stress-test.js 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: stress-test.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 5 max VUs, 6m0s max duration (incl. graceful stop):
+              * default: Up to 5 looping VUs for 5m30s over 2 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✓ 'p(99.9)<300' p(99.9)=134.85ms
+    ✓ 'avg<100' avg=9.25ms
+    ✓ 'p(95)<200' p(95)=28.59ms
+    ✓ 'p(99)<250' p(99)=100.21ms
+
+    http_req_failed
+    ✓ 'rate<0.001' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7504    22.690214/s
+    checks_succeeded...: 100.00% 7504 out of 7504
+    checks_failed......: 0.00%   0 out of 7504
+
+    ✓ get team status is 200
+    ✓ set active status is 200
+    ✓ get PRs status is 200
+    ✓ create PR status is 201 or 409
+
+    HTTP
+    http_req_duration..............: avg=9.25ms   min=470.94µs med=2.56ms  max=192.6ms p(90)=28.01ms  p(95)=28.59ms 
+      { expected_response:true }...: avg=9.25ms   min=470.94µs med=2.56ms  max=192.6ms p(90)=28.01ms  p(95)=28.59ms 
+    http_req_failed................: 0.00%  0 out of 7504
+    http_reqs......................: 7504   22.690214/s
+
+    EXECUTION
+    iteration_duration.............: avg=840.23ms min=808.87ms med=836.7ms max=1.02s   p(90)=861.53ms p(95)=864.95ms
+    iterations.....................: 1876   5.672554/s
+    vus............................: 5      min=1         max=5
+    vus_max........................: 5      min=5         max=5
+
+    NETWORK
+    data_received..................: 422 MB 1.3 MB/s
+    data_sent......................: 1.2 MB 3.5 kB/s
+
+
+
+
+running (5m30.7s), 0/5 VUs, 1876 complete and 0 interrupted iterations
+default ✓ [======================================] 0/5 VUs  5m30s
+
 ```
 
 ## Вопросы и решения
 
-В процессе разработки  проблем не возникло:
-
+В процессе разработки  проблем не возникло
