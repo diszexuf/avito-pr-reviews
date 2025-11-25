@@ -4,9 +4,9 @@ import (
 	"avito-pr-reviews/internal/models"
 	"context"
 	"database/sql"
-	"errors"
-	"github.com/jmoiron/sqlx"
 	"time"
+
+	"github.com/jmoiron/sqlx"
 )
 
 type PRRepository struct {
@@ -18,14 +18,6 @@ func NewPRRepository(db *sqlx.DB) *PRRepository {
 }
 
 func (r *PRRepository) CreatePR(ctx context.Context, prId, prName, authorId string, reviewers []string) (*models.PullRequest, error) {
-	exists, err := r.PRExists(ctx, prId)
-	if err != nil {
-		return nil, err
-	}
-	if exists {
-		return nil, errors.New("pull request with this Id already exists")
-	}
-
 	tx, err := r.db.BeginTxx(ctx, nil)
 	if err != nil {
 		return nil, err
@@ -151,7 +143,7 @@ func (r *PRRepository) ReplaceReviewer(ctx context.Context, prId, oldReviewerId,
 		return err
 	}
 	if rows == 0 {
-		return errors.New("reviewer not assigned")
+		return sql.ErrNoRows
 	}
 
 	_, err = tx.ExecContext(ctx,

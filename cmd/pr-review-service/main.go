@@ -27,10 +27,10 @@ func main() {
 		log.Fatalln(err)
 	}
 
-	db.SetMaxOpenConns(150)
-	db.SetMaxIdleConns(30)
+	db.SetMaxOpenConns(15)
+	db.SetMaxIdleConns(5)
 	db.SetConnMaxLifetime(5 * time.Minute)
-	db.SetConnMaxIdleTime(10 * time.Minute)
+	db.SetConnMaxIdleTime(2 * time.Minute)
 
 	if err := migrate.RunMigrations(db.DB, "./migrations"); err != nil {
 		log.Fatalln("Migration failed:", err)

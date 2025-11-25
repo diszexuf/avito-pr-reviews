@@ -52,3 +52,10 @@ func (r *UserRepository) UserExists(ctx context.Context, userID string) (bool, e
 	err := r.db.GetContext(ctx, &exists, `select exists(select 1 from users where user_id = $1)`, userID)
 	return exists, err
 }
+
+func (r *UserRepository) GetReviewerStatistics(ctx context.Context, userID string) (int, error) {
+	var count int
+	err := r.db.GetContext(ctx, &count,
+		`select count(*) from pr_reviewers where user_id = $1`, userID)
+	return count, err
+}

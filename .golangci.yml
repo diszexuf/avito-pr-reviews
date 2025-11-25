@@ -1,0 +1,34 @@
+linters-settings:
+  errcheck:
+    check-type-assertions: true
+    check-blank: true
+  govet:
+    check-shadowing: true
+  gosimple:
+    checks: ["all"]
+  staticcheck:
+    checks: ["all"]
+  unused:
+    check-exported: true
+  gofmt:
+    simplify: true
+  goimports:
+    local-prefixes: avito-pr-reviews
+
+linters:
+  enable:
+    - errcheck      # Проверка обработки ошибок
+    - govet         # Статический анализ кода
+    - gosimple      # Упрощение кода
+    - staticcheck   # Статический анализ
+    - unused        # Неиспользуемый код
+    - gofmt         # Форматирование кода
+    - goimports     # Импорты
+    - ineffassign   # Неэффективные присваивания
+    - typecheck     # Проверка типов
+
+issues:
+  exclude-use-default: false
+  max-issues-per-linter: 0
+  max-same-issues: 0
+

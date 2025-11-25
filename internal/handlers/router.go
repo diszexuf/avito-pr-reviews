@@ -46,3 +46,7 @@ func (r *Router) PostPullRequestMerge(ctx context.Context, request api.PostPullR
 func (r *Router) PostPullRequestReassign(ctx context.Context, request api.PostPullRequestReassignRequestObject) (api.PostPullRequestReassignResponseObject, error) {
 	return r.prHandlers.PostPullRequestReassign(ctx, request)
 }
+
+func (r *Router) GetUsersStatistics(ctx context.Context, request api.GetUsersStatisticsRequestObject) (api.GetUsersStatisticsResponseObject, error) {
+	return r.userHandlers.GetUsersStatistics(ctx, request)
+}

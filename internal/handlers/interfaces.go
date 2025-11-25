@@ -8,6 +8,7 @@ import (
 type UserService interface {
 	SetIsActive(ctx context.Context, userId string, isActive bool) (*api.User, error)
 	GetReview(ctx context.Context, userId string) ([]api.PullRequestShort, error)
+	GetStatistics(ctx context.Context, userId string) (int, error)
 }
 
 type TeamService interface {

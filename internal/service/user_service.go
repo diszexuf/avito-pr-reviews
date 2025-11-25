@@ -4,6 +4,7 @@ import (
 	"avito-pr-reviews/internal/api"
 	"avito-pr-reviews/internal/mappers"
 	"context"
+	"errors"
 )
 
 type UserService struct {
@@ -50,4 +51,22 @@ func (s *UserService) GetReview(ctx context.Context, userId string) ([]api.PullR
 	}
 
 	return mappers.ToApiPRShorts(prs), nil
+}
+
+func (s *UserService) GetStatistics(ctx context.Context, userId string) (int, error) {
+	exists, err := s.userRepository.UserExists(ctx, userId)
+	if err != nil {
+		return 0, err
+	}
+
+	if !exists {
+		return 0, errors.New("NOT_FOUND")
+	}
+
+	count, err := s.userRepository.GetReviewerStatistics(ctx, userId)
+	if err != nil {
+		return 0, err
+	}
+
+	return count, nil
 }

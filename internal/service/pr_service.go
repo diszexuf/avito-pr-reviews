@@ -112,6 +112,9 @@ func (s *PRService) ReassignReviewer(ctx context.Context, prID, oldUserID string
 	newID := candidates[0].UserId
 
 	if err := s.prRepo.ReplaceReviewer(ctx, prID, oldUserID, newID); err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, "", errors.New("NOT_ASSIGNED")
+		}
 		return nil, "", err
 	}
 

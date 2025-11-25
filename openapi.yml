@@ -419,3 +419,32 @@ paths:
                     pull_request_name: Add search
                     author_id: u1
                     status: OPEN
+
+  /users/statistics:
+    get:
+      tags: [Users]
+      summary: Получить статистику назначений на ревью для пользователя
+      parameters:
+        - $ref: '#/components/parameters/UserIdQuery'
+      responses:
+        '200':
+          description: Статистика назначений пользователя
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ user_id, total_assignments ]
+                properties:
+                  user_id:
+                    type: string
+                  total_assignments:
+                    type: integer
+                    description: Количество PR, где пользователь назначен ревьюером
+              example:
+                user_id: u2
+                total_assignments: 15
+        '404':
+          description: Пользователь не найден
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }

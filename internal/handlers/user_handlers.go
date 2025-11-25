@@ -46,3 +46,26 @@ func (h *UserHandlers) GetUsersGetReview(ctx context.Context, request api.GetUse
 		PullRequests: prs,
 	}, nil
 }
+
+func (h *UserHandlers) GetUsersStatistics(ctx context.Context, request api.GetUsersStatisticsRequestObject) (api.GetUsersStatisticsResponseObject, error) {
+	count, err := h.service.GetStatistics(ctx, request.Params.UserId)
+	if err != nil {
+		if err.Error() == "NOT_FOUND" {
+			return api.GetUsersStatistics404JSONResponse{
+				Error: struct {
+					Code    api.ErrorResponseErrorCode `json:"code"`
+					Message string                     `json:"message"`
+				}{
+					Code:    api.NOTFOUND,
+					Message: "User not found",
+				},
+			}, nil
+		}
+		return nil, err
+	}
+
+	return api.GetUsersStatistics200JSONResponse{
+		UserId:           request.Params.UserId,
+		TotalAssignments: count,
+	}, nil
+}

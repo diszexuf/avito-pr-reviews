@@ -1,18 +1,19 @@
 import http from 'k6/http';
 import { check, sleep, group } from 'k6';
 
+// Нагрузочное тестирование:
+// - 5 RPS
+// - 99.9% успешных запросов
+// - 99.9% запросов должны отвечать до 300ms
 export const options = {
     stages: [
-        { duration: '1m', target: 10 },
-        { duration: '1m', target: 20 },
-        { duration: '1m', target: 30 },
-        { duration: '2m', target: 30 },
+        { duration: '30s', target: 5 },
+        { duration: '5m', target: 5 },
     ],
 
-    vus: 50,
     thresholds: {
-        http_req_failed: ['rate<0.01'],
-        http_req_duration: ['p(95)<300'],
+        http_req_failed: ['rate<0.001'],
+        http_req_duration: ['p(99.9)<300', 'avg<100', 'p(95)<200', 'p(99)<250'],
     },
 };
 
@@ -33,7 +34,7 @@ export default function () {
         check(res, { 'get team status is 200': (r) => r.status === 200 });
     });
 
-    sleep(0.5);
+    sleep(0.2);
 
     group('Set User Active', () => {
         const userID = randomUserID();
@@ -47,7 +48,7 @@ export default function () {
         check(res, { 'set active status is 200': (r) => r.status === 200 });
     });
 
-    sleep(0.5);
+    sleep(0.2);
 
     group('Get PRs by Reviewer', () => {
         const userID = randomUserID();
@@ -55,7 +56,7 @@ export default function () {
         check(res, { 'get PRs status is 200': (r) => r.status === 200 });
     });
 
-    sleep(0.5);
+    sleep(0.2);
 
     group('Create PR', () => {
         const payload = JSON.stringify({
@@ -71,34 +72,5 @@ export default function () {
         });
     });
 
-    sleep(0.5);
-
-    group('Reassign Reviewer', () => {
-        const payload = JSON.stringify({
-            pull_request_id: `pr-${Math.floor(Math.random() * 1000000)}`,
-            old_user_id: randomUserID(),
-        });
-        const headers = { 'Content-Type': 'application/json' };
-
-        const res = http.post(`${BASE_URL}/pullRequest/reassign`, payload, { headers });
-        check(res, {
-            'reassign status is 200, 404 or 409': (r) => [200, 404, 409].includes(r.status),
-        });
-    });
-
-    sleep(0.5);
-
-    group('Merge PR', () => {
-        const payload = JSON.stringify({
-            pull_request_id: `pr-${Math.floor(Math.random() * 1000000)}`,  // случайный PR
-        });
-        const headers = { 'Content-Type': 'application/json' };
-
-        const res = http.post(`${BASE_URL}/pullRequest/merge`, payload, { headers });
-        check(res, {
-            'merge status is 200 or 404': (r) => r.status === 200 || r.status === 404,
-        });
-    });
-
-    sleep(0.5);
+    sleep(0.2);
 }

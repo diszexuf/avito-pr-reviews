@@ -11,6 +11,7 @@ type UserRepository interface {
 	SetActive(ctx context.Context, userID string, active bool) error
 	GetActiveTeamMembersExcept(ctx context.Context, teamName, excludeUserID string) ([]models.User, error)
 	UserExists(ctx context.Context, userID string) (bool, error)
+	GetReviewerStatistics(ctx context.Context, userID string) (int, error)
 }
 
 type PRRepository interface {
