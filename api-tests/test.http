@@ -1,0 +1,80 @@
+### 1. добавить команду
+POST http://localhost:8080/team/add
+Content-Type: application/json
+
+{
+  "team_name": "team-1",
+  "members": [
+    {
+      "user_id": "user-1",
+      "username": "User 1",
+      "is_active": true
+    },
+    {
+      "user_id": "user-2",
+      "username": "User 2",
+      "is_active": false
+    },
+    {
+      "user_id": "user-3",
+      "username": "User 3",
+      "is_active": true
+    }
+  ]
+}
+
+###
+
+### 2. получить команду
+GET http://localhost:8080/team/get?team_name=team-1
+
+###
+
+### 3. установить флаг активности пользователя
+POST http://localhost:8080/users/setIsActive
+Content-Type: application/json
+
+{
+  "user_id": "user-2",
+  "is_active": true
+}
+
+###
+
+### 4. создать pr
+POST http://localhost:8080/pullRequest/create
+Content-Type: application/json
+
+{
+  "pull_request_id": "pr-1001",
+  "pull_request_name": "Add search feature",
+  "author_id": "user-1"
+}
+
+###
+
+### 5. получить prs, где пользователь ревьюер
+GET http://localhost:8080/users/getReview?user_id=user-3
+
+###
+
+### 6. переназначить ревьювера
+POST http://localhost:8080/pullRequest/reassign
+Content-Type: application/json
+
+{
+  "pull_request_id": "pr-1001",
+  "old_user_id": "user-41"
+}
+
+###
+
+### 7. пометить pr merged
+POST http://localhost:8080/pullRequest/merge
+Content-Type: application/json
+
+{
+  "pull_request_id": "pr-1001"
+}
+
+###
